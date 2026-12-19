@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KEVIN'S ALGEBRA VAULT 🎄 | 고2 대수 아카이브</title>
+  <style>
+    :root {
+      --bg: #0b1914;
+      --bg-2: #122820;
+      --card: #162e25;
+      --card-2: #1d3a2f;
+      --crimson: #c83e37;
+      --gold: #f2c14e;
+      --snow: #f7f4ec;
+      --muted: #b7cbc1;
+      --pine: #2d6a4f;
+      --border: rgba(242, 193, 78, 0.28);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: radial-gradient(circle at top, #18382c 0%, var(--bg) 60%);
+      color: var(--snow);
+      min-height: 100vh;
+      padding-bottom: 56px;
+    }
+    .lights {
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 12px;
+      background: #08120e;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .bulb {
+      width: 10px; height: 10px; border-radius: 50%;
+      animation: blink 1.8s infinite ease-in-out;
+    }
+    .bulb:nth-child(3n+1) { background: #ff595e; box-shadow: 0 0 10px #ff595e; }
+    .bulb:nth-child(3n+2) { background: #ffca3a; box-shadow: 0 0 10px #ffca3a; animation-delay: .4s; }
+    .bulb:nth-child(3n)   { background: #8ac926; box-shadow: 0 0 10px #8ac926; animation-delay: .8s; }
+    @keyframes blink { 0%,100%{opacity:.45} 50%{opacity:1} }
+
+    .wrap { max-width: 920px; margin: 0 auto; padding: 18px 16px; }
+    header {
+      background: linear-gradient(135deg, rgba(200,62,55,0.25), rgba(22,46,37,0.92));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.35);
+    }
+    .kevin-box {
+      width: 84px; height: 84px; border-radius: 18px;
+      background: var(--bg-2); border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.45rem; letter-spacing: -0.02em; }
+    .sub { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
+
+    .music-bar {
+      margin-top: 14px;
+      background: rgba(11, 25, 20, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      background: var(--crimson);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .btn.secondary { background: var(--card-2); border: 1px solid var(--border); color: var(--gold); }
+    .btn.ghost { background: transparent; border: 1px solid rgba(255,255,255,0.18); color: var(--snow); }
+
+    .controls {
+      margin-top: 16px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--snow);
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--gold); color: #16221c; font-weight: 700; }
+
+    .grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tag-row { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .tag { font-size: 0.76rem; padding: 3px 9px; border-radius: 999px; background: rgba(242,193,78,0.15); color: var(--gold); font-weight: 700; }
+    .trap { font-size: 0.76rem; padding: 3px 9px; border-radius: 999px; background: rgba(200,62,55,0.22); color: #ff9e99; }
+    .card h3 { margin: 0; font-size: 1.04rem; }
+    .idea { margin: 0; font-size: 0.91rem; line-height: 1.5; color: var(--snow); }
+    .memo {
+      background: rgba(0,0,0,0.22);
+      border-left: 3px solid var(--gold);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; gap: 8px; }
+    .rsi-badge { font-size: 0.78rem; color: var(--muted); }
+
+    .add-panel {
+      margin-top: 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 10px; }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--snow);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="lights" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <div class="kevin-box" title="Kevin McCallister Trap Mode">
+        <!-- 케빈 스타일 일러스트 SVG -->
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="34" r="17" fill="#FAD2B4"/>
+          <path d="M15 29C15 17 23 11 32 11C41 11 49 17 49 29C45 22 39 19 32 19C25 19 19 22 15 29Z" fill="#F2C14E"/>
+          <circle cx="26" cy="33" r="2.2" fill="#16221C"/>
+          <circle cx="38" cy="33" r="2.2" fill="#16221C"/>
+          <ellipse cx="32" cy="42" rx="5.5" ry="6.5" fill="#C83E37"/>
+          <path d="M16 56C19 49 25 47 32 47C39 47 45 49 48 56" stroke="#F2C14E" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>🎄 Kevin’s Algebra Vault (고2 대수 전용)</h1>
+        <p class="sub">
+          지수·로그 핵심 행동 강령 + 실전 오답 아이디어 + <strong>RSI 자기개선 루프</strong><br/>
+          시험 직전 훑기용 · 2번·3번 제외 반영 완료
+        </p>
+      </div>
+    </header>
+
+    <div class="music-bar">
+      <div>
+        <strong>🎵 Home Alone OST — Somewhere in My Memory (오르골 버전)</strong>
+        <div class="sub" id="musicStatus">대기 중 · 눌러서 연주 시작</div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn" id="playBtn" onclick="toggleMusic()">▶ 재생</button>
+        <button class="btn secondary" onclick="exportJSON()">JSON 백업</button>
+        <button class="btn ghost" onclick="document.getElementById('importFile').click()">불러오기</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)" />
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="chip active" data-filter="ALL" onclick="setFilter('ALL', this)">전체</button>
+      <button class="chip" data-filter="CORE" onclick="setFilter('CORE', this)">지수·로그 코어</button>
+      <button class="chip" data-filter="TRAP" onclick="setFilter('TRAP', this)">케빈 함정(오답)</button>
+      <button class="chip" data-filter="RSI_TOP" onclick="setFilter('RSI_TOP', this)">RSI 재발 우선</button>
+      <input id="searchBox" placeholder="아이디어·조건 검색..." oninput="render()" style="max-width:220px; margin-left:auto;" />
+    </div>
+
+    <div class="grid" id="cards"></div>
+
+    <section class="add-panel">
+      <strong>➕ 새 오답/아이디어 추가 (RSI 루프 등록)</strong>
+      <div class="form-grid">
+        <input id="newTitle" placeholder="문제/주제 (예: 로그 밑변환)" />
+        <select id="newCat">
+          <option value="CORE">지수·로그 코어</option>
+          <option value="TRAP">케빈 함정(오답)</option>
+        </select>
+        <input id="newTrap" placeholder="함정 태그 (예: 진수조건 누락)" />
+        <input id="newIdea" placeholder="핵심 아이디어 한 줄" />
+        <input id="newMemo" placeholder="검산 메모 (대입·경계 체크)" />
+      </div>
+      <div style="margin-top:10px; display:flex; gap:8px;">
+        <button class="btn" onclick="addCard()">아카이브에 추가</button>
+        <button class="btn ghost" onclick="resetDefaults()">기본값 복원</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "kevin_algebra_vault_v1";
+    const DEFAULT_CARDS = [
+      { id: "core-1", title: "지수·로그 치환 & 밑/진수 조건", cat: "CORE", trap: "범위 누락", idea: "치환 전 밑(a>0, a≠1)과 진수(>0)를 먼저 고정하고, 치환 변수의 새 범위를 반드시 남긴다.", memo: "지수식 t=a^x는 항상 t>0.", hits: 2 },
+      { id: "core-2", title: "역수 대소 비교 & 0 이상 합", cat: "CORE", trap: "부등호 역전", idea: "같은 부호 구간에서 역수를 취하면 대소가 뒤집히고, 0 이상 항의 합은 각 항의 하한을 먼저 확인한다.", memo: "경계값 0과 1 대입 검산.", hits: 1 },
+      { id: "q-8", title: "8번 · 지수 방정식 연결(5^x=729, 45^y=243)", cat: "TRAP", trap: "지수 법칙 부호", idea: "공통 밑(3)의 거듭제곱 꼴로 연결해 1/x, 1/y 형태를 뽑고, 빼기/나누기 부호를 끝까지 추적한다.", memo: "6/x - 5/y 계수·부호 재확인.", hits: 2 },
+      { id: "q-sys", title: "연립지수 · 공통값 k 치환 & 조건식", cat: "TRAP", trap: "식 변형 누락", idea: "2^{2x}=5^{2y}=k로 두고 지수 결합식(x+y-2xy=0)을 분수/역수 관계로 압축해 목표 지수에 대입한다.", memo: "xy ≠ 0 조건 확인.", hits: 1 },
+      { id: "q-11", title: "11번 · 실수인 n제곱근 개수 f_n(a)", cat: "TRAP", trap: "0 경계 누락", idea: "n이 짝수면 a>0→2, a=0→1, a<0→0 / 홀수면 항상 1. 구간 합에서는 경계항을 따로 떼어낸다.", memo: "f_2(0)=1 체크.", hits: 3 },
+      { id: "q-13", title: "13번 · 2^{10/n} = k·6^{4/m} 정수쌍", cat: "TRAP", trap: "소인수 분리 누락", idea: "6^{4/m}을 2^{4/m}·3^{4/m}로 쪼개고, 소인수 3이 소거·정수화되는 조건부터 먼저 걸러 (m,n) 후보를 줄인다.", memo: "m, n ≠ 0 및 약수 개수 검산.", hits: 2 },
+      { id: "q-17", title: "17번 · 가우스 구간 샌드위치", cat: "TRAP", trap: "어림 계산", idea: "[x]는 어림이 아니라 두 연속 정수 사이 확정. 역수·산술평균 항은 제곱/비교로 구간을 먼저 닫는다.", memo: "x=3^{3/4}의 정수 경계 확인.", hits: 2 },
+      { id: "q-18", title: "18번 · a^{2x}=3 & n제곱근 조건", cat: "TRAP", trap: "정의 역적용", idea: "치환으로 m을 확정한 뒤, '( )이 자연수의 n제곱근' = 'n제곱이 자연수' 조건으로 2≤n≤100을 필터링한다.", memo: "지수 곱셈 정리 후 약수 판별.", hits: 2 }
+    ];
+
+    let state = loadState();
+    let currentFilter = "ALL";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_CARDS));
+    }
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+    function setFilter(f, el) {
+      currentFilter = f;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      el.classList.add("active");
+      render();
+    }
+    function bumpRSI(id) {
+      const item = state.find(x => x.id === id);
+      if (!item) return;
+      item.hits = (item.hits || 1) + 1;
+      saveState();
+      render();
+    }
+    function addCard() {
+      const title = document.getElementById("newTitle").value.trim();
+      const idea = document.getElementById("newIdea").value.trim();
+      if (!title || !idea) return;
+      state.unshift({
+        id: "custom-" + Date.now(),
+        title,
+        cat: document.getElementById("newCat").value,
+        trap: document.getElementById("newTrap").value.trim() || "재점검",
+        idea,
+        memo: document.getElementById("newMemo").value.trim() || "역대입 검산 필수.",
+        hits: 1
+      });
+      saveState();
+      ["newTitle","newTrap","newIdea","newMemo"].forEach(id => document.getElementById(id).value = "");
+      render();
+    }
+    function resetDefaults() {
+      state = JSON.parse(JSON.stringify(DEFAULT_CARDS));
+      saveState();
+      render();
+    }
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "kevin-algebra-vault.json";
+      a.click();
+    }
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data)) { state = data; saveState(); render(); }
+        } catch (err) {}
+      };
+      reader.readAsText(file);
+    }
+    function render() {
+      const q = (document.getElementById("searchBox").value || "").toLowerCase();
+      let list = state.filter(item => {
+        if (currentFilter === "CORE" && item.cat !== "CORE") return false;
+        if (currentFilter === "TRAP" && item.cat !== "TRAP") return false;
+        if (currentFilter === "RSI_TOP" && (item.hits || 1) < 2) return false;
+        const hay = (item.title + item.idea + item.trap + item.memo).toLowerCase();
+        return !q || hay.includes(q);
+      });
+      if (currentFilter === "RSI_TOP") list = [...list].sort((a,b) => (b.hits||1) - (a.hits||1));
+      const box = document.getElementById("cards");
+      box.innerHTML = list.map(item => `
+        <article class="card">
+          <div class="tag-row">
+            <span class="tag">${item.cat === "CORE" ? "CORE" : "ALGEBRA"}</span>
+            <span class="trap">⚠ ${escapeHtml(item.trap)}</span>
+          </div>
+          <h3>${escapeHtml(item.title)}</h3>
+          <p class="idea">${escapeHtml(item.idea)}</p>
+          <div class="memo">🪤 검산: ${escapeHtml(item.memo)}</div>
+          <div class="card-foot">
+            <span class="rsi-badge">RSI 재발 가중치: <strong>${item.hits || 1}</strong></span>
+            <button class="btn secondary" onclick="bumpRSI('${item.id}')">+1 복습/함정</button>
+          </div>
+        </article>
+      `).join("");
+    }
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    // Web Audio 오르골 (Somewhere in My Memory 모티브)
+    let audioCtx = null, timer = null, playing = false, step = 0;
+    const notes = [
+      [659.25, 0.55], [783.99, 0.55], [659.25, 0.35], [587.33, 0.25],
+      [659.25, 0.55], [987.77, 0.85], [880.00, 0.55], [783.99, 0.55],
+      [659.25, 0.90], [587.33, 0.55], [523.25, 0.55], [587.33, 0.95]
+    ];
+    function playNote(freq, dur) {
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.08, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    }
+    function toggleMusic() {
+      const btn = document.getElementById("playBtn");
+      const status = document.getElementById("musicStatus");
+      if (!playing) {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        playing = true;
+        btn.textContent = "⏸ 일시정지";
+        status.textContent = "연주 중 · 크리스마스 오르골";
+        const tick = () => {
+          if (!playing) return;
+          const [f, d] = notes[step % notes.length];
+          playNote(f, d);
+          step++;
+          timer = setTimeout(tick, d * 1000);
+        };
+        tick();
+      } else {
+        playing = false;
+        clearTimeout(timer);
+        btn.textContent = "▶ 재생";
+        status.textContent = "일시정지됨";
+      }
+    }
+    render();
+  </script>
+</body>
+</html>
